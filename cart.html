@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flower Shop - Cart</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <a href="index.html" class="logo">Flower <span>.</span></a>
+    <nav class="navbar">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#review">Review</a>
+      <a href="index.html#contact">Contact Us</a> 
+    </nav>
+    <div class="icons">
+      <a href="#" class="fas fa-heart"></a>
+      <a href="cart.html" class="fas fa-shopping-cart"></a>
+      <a href="#" class="fas fa-user"></a>
+    </div>
+  </header>
+
+  <section class="cart-container">
+    <!-- Cart Items -->
+    <div class="cart-items" id="cartItems">
+      <h2>Your Cart</h2>
+      <div id="itemsList"></div>
+    </div>
+
+    <!-- Checkout -->
+    <div class="checkout">
+      <h2>Checkout</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required class="box"><br><br>
+        <input type="email" placeholder="Email" required class="box"><br><br>
+        <input type="text" placeholder="Address" required class="box"><br><br>
+        <button type="submit" class="btn-pink">Pay Now</button>
+      </form>
+    </div>
+  </section>
+
+<script>
+// Load Cart Items
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let itemsList = document.getElementById("itemsList");
+let total = 0;
+
+function renderCart() {
+  itemsList.innerHTML = "";
+  total = 0;
+
+  if(cart.length === 0){
+    itemsList.innerHTML = "<p>Your cart is empty!</p>";
+  } else {
+    cart.forEach((item, index) => {
+      total += parseFloat(item.price);
+      itemsList.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}">
+          <div>
+            <h4>${item.name}</h4>
+            <p>₹${item.price}</p>
+            <button onclick="removeItem(${index})">Remove</button>
+          </div>
+        </div>
+      `;
+    });
+
+    itemsList.innerHTML += `<h3>Total: ₹${total}</h3>`;
+    itemsList.innerHTML += `<button onclick="clearCart()">Clear Cart</button>`;
+  }
+}
+
+// Remove an item
+function removeItem(index){
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+// Clear the entire cart
+function clearCart(){
+  cart = [];
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+// Initial render
+renderCart();
+</script>
+
+</body>
+</html>
